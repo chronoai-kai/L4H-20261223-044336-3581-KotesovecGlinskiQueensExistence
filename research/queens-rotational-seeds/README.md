@@ -35,3 +35,11 @@ cp research/queens-rotational-seeds/RotationalSeeds.lean "$work/"
 The check used Lean 4.35.0 and Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`. All three witness axiom reports contain only `propext`, `Classical.choice` and `Quot.sound`. The verified target digest is `28562af1f54916a55fa1b1ac059c39e571be236681a0e6f42dce51105facf2f7`.
 
 The original additions are published under CC BY 4.0.
+
+## Three additional starting sizes
+
+The extended search found placements of sides 73, 76 and 85 with 145, 151 and 169 queens respectively. The bounds and six projections were checked independently on the explicit cells and then in Lean.
+
+Use the same compiler flags as above with `find-extended-rotational-blocks.cpp`. It tests sides 73, 76, 85, 88, 97 and 100, with up to 300,000 search nodes per side and ordering. The original ordering found side 73 after 226,275 nodes. With the shuffled candidate ordering, seed 1 found side 76 after 164,748 nodes and seed 4 found side 85 after 72,251 nodes. The other tested sides reached the search budget. Shuffling can vary between C++ library implementations, so the explicit Lean witnesses certify these placements independently of the search order.
+
+To replay the additional witnesses, copy `ExtendedRotationalSeeds.lean` into the same temporary work directory used above. Compile `QueensTarget.lean` and `RotationalSeeds.lean` to `.olean` files, then check `ExtendedRotationalSeeds.lean` with the same Lean path and flags. The three additional axiom reports contain only `propext`, `Classical.choice` and `Quot.sound`.
