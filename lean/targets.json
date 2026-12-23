@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "28562af1f54916a55fa1b1ac059c39e571be236681a0e6f42dce51105facf2f7",
-      "source": {
-        "revision": "ffc01c8bb6a9afb2009d2f4ae303777f1dbc4df8",
-        "path": "README.md",
-        "sha256": "adf5dc093b3067b9026c5edf9dfe1a6dadd3a866f0a424bd99c9678efd740573",
-        "authors": [
-          "Vaclav Kotesovec"
-        ],
-        "locator": "OEIS A309746, revision 16, lines 3 and 4, placement rule and positivity conjecture from side length twelve",
-        "prior_credit": "Vaclav Kotesovec posed this conjecture in revision thirteen of OEIS A309746 on September 6, 2019. His two plates exhibit placements for all side lengths from twelve to twenty."
-      },
       "reading": {
         "en": {
           "statement": "Take a regular hexagonal board with $n$ cells on each side. Use integer triples $(x,y,z)$ with\n$$x+y+z=0,\\qquad \\max(|x|,|y|,|z|)<n.$$\nIn Gliński’s chess a queen moves along the three rook axes or the three bishop axes. Thus a set of cells is nonattacking if, for each of\n$$x,\\quad y,\\quad z,\\quad x-y,\\quad y-z,\\quad z-x,$$\nthe values of that expression on the occupied cells are pairwise distinct.\n\nLet $a(n)$ count the sets of $2n-1$ such cells. Count different sets separately, even when a rotation or reflection takes one to the other.\n\nIs $a(n)>0$ for every integer $n\\ge12$? In other words, can one place $2n-1$ mutually nonattacking queens on every such board?",
@@ -35,7 +23,43 @@
           "title": "边长至少为十二时六角棋盘上的皇后数能否达到上限？",
           "value": "摆成这样的局面就达到了由车的平行线条数给出的上限。问题要求从边长十二开始，每一种边长都能达到这个上限。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The range starts at twelve inclusive. Each occupied set is finite because the coordinates are bounded. Positivity of the count is expressed by existence of a set.",
+        "correspondence": {
+          "conclusion": "At every side length from twelve onward a placement of the required size exists.",
+          "correspondence": "On the plane of triples with sum zero, a fixed coordinate gives a rook line. A fixed difference of two coordinates gives a bishop line. The strict bound on absolute values gives a central row of length twice the side minus one. A placement is an unordered finite set, without a quotient by board symmetries. The range starts at twelve inclusive. Each occupied set is finite because the coordinates are bounded. Positivity of the count is expressed by existence of a set.",
+          "definitions": "The side length $n$ is a positive integer. Each queen occupies a distinct cell and the board contains no other pieces.",
+          "hypotheses": "An arbitrary integer side length at least twelve.",
+          "reviewer": "site-review-NZXWHyLC9xCHi5deDSPgePQpve2Nm6n2MmR471mkx4U",
+          "scope": "The range starts at twelve inclusive. Each occupied set is finite because the coordinates are bounded. Positivity of the count is expressed by existence of a set.",
+          "source_statement": "Take a regular hexagonal board with $n$ cells on each side. Use integer triples $(x,y,z)$ with\n$$x+y+z=0,\\qquad \\max(|x|,|y|,|z|)<n.$$\nIn Gliński’s chess a queen moves along the three rook axes or the three bishop axes. Thus a set of cells is nonattacking if, for each of\n$$x,\\quad y,\\quad z,\\quad x-y,\\quad y-z,\\quad z-x,$$\nthe values of that expression on the occupied cells are pairwise distinct.\n\nLet $a(n)$ count the sets of $2n-1$ such cells. Count different sets separately, even when a rotation or reflection takes one to the other.\n\nIs $a(n)>0$ for every integer $n\\ge12$? In other words, can one place $2n-1$ mutually nonattacking queens on every such board?"
+        },
+        "dependencies": "Integer coordinates, finite sets, natural cardinalities and finite lists.",
+        "domains": "The side length $n$ is a positive integer. Each queen occupies a distinct cell and the board contains no other pieces.",
+        "evidence": {
+          "audit_sha256": "1e3e7698d4997a9c9949c17ff9c0d85a623e993a3321df6fe44dc2aab180000a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "81b3ee1f8170b820d098e6e4e2f276f34b06414593c96502e9daff3612c30cb9"
+        },
+        "nonvacuity": "The single central cell is available at every positive side length. The linked diagrams include an explicit placement of twenty-three queens at side twelve.",
+        "preparer": "site-publication-ffc01c8bb6a9afb2009d2f4ae303777f1dbc4df8",
+        "reviewer": "site-review-NZXWHyLC9xCHi5deDSPgePQpve2Nm6n2MmR471mkx4U",
+        "source_sha256": "adf5dc093b3067b9026c5edf9dfe1a6dadd3a866f0a424bd99c9678efd740573",
+        "target_digest": "28562af1f54916a55fa1b1ac059c39e571be236681a0e6f42dce51105facf2f7"
+      },
+      "source": {
+        "authors": [
+          "Vaclav Kotesovec"
+        ],
+        "locator": "OEIS A309746, revision 16, lines 3 and 4, placement rule and positivity conjecture from side length twelve",
+        "path": "README.md",
+        "prior_credit": "Vaclav Kotesovec posed this conjecture in revision thirteen of OEIS A309746 on September 6, 2019. His two plates exhibit placements for all side lengths from twelve to twenty.",
+        "revision": "ffc01c8bb6a9afb2009d2f4ae303777f1dbc4df8",
+        "sha256": "adf5dc093b3067b9026c5edf9dfe1a6dadd3a866f0a424bd99c9678efd740573"
+      },
+      "state": "ready",
+      "target_digest": "28562af1f54916a55fa1b1ac059c39e571be236681a0e6f42dce51105facf2f7"
     }
   }
 }
